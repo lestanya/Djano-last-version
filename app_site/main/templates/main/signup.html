@@ -1,0 +1,103 @@
+{% extends "main/base.html" %}
+
+{% block content %}
+<style>
+  .login-container {
+    max-width: 500px;
+    margin: 80px auto;
+    background-color: var(--bg-yellow);
+    border: 4px solid var(--warm-yellow);
+    border-radius: 25px;
+    box-shadow: 6px 6px 0 var(--dark-yellow);
+    padding: 40px 30px;
+    text-align: center;
+  }
+
+  .login-container h2 {
+    font-size: 2.5rem;
+    color: var(--text-dark);
+    margin-bottom: 30px;
+    text-shadow: 1px 1px var(--dark-yellow);
+  }
+
+  .login-container form input,
+  .login-container form button {
+    width: 100%;
+    padding: 12px 15px;
+    margin: 10px 0;
+    border-radius: 15px;
+    border: 2px solid var(--warm-yellow);
+    font-size: 1.1rem;
+  }
+
+  .login-container form button {
+    background-color: var(--sunny-yellow);
+    color: var(--text-dark);
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
+  }
+
+  .login-container form button:hover {
+    background-color: var(--dark-yellow);
+  }
+
+  .auth-options {
+    margin-top: 30px;
+  }
+
+  .auth-options a {
+    display: inline-block;
+    margin: 10px;
+    text-decoration: none;
+    color: var(--text-dark);
+    font-weight: bold;
+    border-bottom: 2px dashed var(--dark-yellow);
+    transition: color 0.3s;
+  }
+
+  .auth-options a:hover {
+    color: var(--warm-yellow);
+  }
+</style>
+
+<div class="signup-container">
+  <h2>Регистрация</h2>
+  <div>
+  <form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+        <button type="button" class="toggle-password">Показать/скрыть пароль</button>
+    <script>
+document.getElementById('phone-input').addEventListener('input', function (e) {
+    let x = e.target.value.replace(/\D/g, '').match(/(\d{0,1})(\d{0,3})(\d{0,3})(\d{0,2})(\d{0,2})/);
+    e.target.value = !x[2] ? '+7' : `+7 (${x[2]}` + 
+        (x[3] ? `) ${x[3]}` : '') + 
+        (x[4] ? ` ${x[4]}` : '') + 
+        (x[5] ? `-${x[5]}` : '');
+});
+
+document.querySelector('.toggle-password').addEventListener('click', function() {
+    const passwordFields = document.querySelectorAll('.password-toggle');
+    passwordFields.forEach(field => {
+        if (field.type === 'password') {
+            field.type = 'text';
+        } else {
+            field.type = 'password';
+        }
+    });
+});
+</script>
+
+    <button type="submit">Зарегистрироваться</button>
+  </form>
+</div>
+
+  <div class="auth-options">
+    <p>или зарегаться с помощью:</p>
+    <a href="#">Соцсети (allauth)</a> |
+    <a href="#">2FA</a> |
+    <a href="#">По ссылке</a>
+  </div>
+</div>
+{% endblock %}

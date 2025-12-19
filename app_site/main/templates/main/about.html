@@ -1,0 +1,187 @@
+{% extends "main/base.html" %}
+
+{% block content %}
+<style>
+  :root {
+    --sunny-yellow: #FFEE32;
+    --warm-yellow: #FFD100;
+    --dark-yellow: #FFC300;
+    --bg-yellow: #FFF8E8;
+    --text-dark: #333333;
+  }
+
+  body {
+    background-color: var(--bg-yellow);
+  }
+
+  h1 {
+    margin: 50px 0 60px;
+    font-size: 3.5rem;
+    color: var(--text-dark);
+    text-align: center;
+    text-shadow: 2px 2px var(--dark-yellow);
+  }
+
+  .story-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  .dialogue-block {
+    display: flex;
+    align-items: flex-end;
+    gap: 30px;
+    margin-bottom: 80px;
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 0.8s ease-out;
+  }
+
+  .dialogue-block.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .dialogue-block.left {
+    flex-direction: row;
+  }
+
+  .dialogue-block.right {
+    flex-direction: row-reverse;
+  }
+
+  .character {
+    flex-shrink: 0;
+    width: 220px;
+  }
+
+  .character img {
+    width: 100%;
+    height: auto;
+  }
+
+  .speech {
+    background: var(--sunny-yellow);
+    border: 4px solid var(--warm-yellow);
+    border-radius: 20px;
+    box-shadow: 8px 8px 0 var(--dark-yellow);
+    padding: 25px 30px;
+    font-size: 20px;
+    line-height: 1.6;
+    color: var(--text-dark);
+    max-width: 70%;
+    position: relative;
+  }
+
+  .speech::after {
+    content: "";
+    position: absolute;
+    top: 20px;
+    width: 0;
+    height: 0;
+    border: 15px solid transparent;
+  }
+
+  .left .speech::after {
+    left: -30px;
+    border-right-color: var(--sunny-yellow);
+  }
+
+  .right .speech::after {
+    right: -30px;
+    border-left-color: var(--sunny-yellow);
+  }
+
+  @media (max-width: 768px) {
+    h1 {
+      font-size: 2.2rem;
+    }
+
+    .dialogue-block {
+      flex-direction: column !important;
+      align-items: center;
+    }
+
+    .speech {
+      max-width: 100%;
+    }
+
+    .speech::after {
+      display: none;
+    }
+  }
+</style>
+
+<h1>Птице-Пицца: История с душой</h1>
+
+<div class="story-container">
+
+  <div class="dialogue-block left">
+    <div class="character">
+      <img src="/static/anime/aya.png" alt="Ая">
+    </div>
+    <div class="speech">
+      Привет-привет! Я Ая — ваш гид по нашей удивительной пиццерии. Ты точно не представляешь, сколько тайн скрывает наша печь!
+    </div>
+  </div>
+
+  <div class="dialogue-block right">
+    <div class="character">
+      <img src="/static/anime/hika.png" alt="Хика">
+    </div>
+    <div class="speech">
+      Йо-йо! А я Хика, безумный пицца-мастер и фанат всего яркого 🍕🎨 Мы не просто печем — мы творим легенды!
+    </div>
+  </div>
+
+  <div class="dialogue-block left">
+    <div class="character">
+      <img src="/static/anime/aya.png" alt="Ая">
+    </div>
+    <div class="speech">
+      У нас даже коробки улыбаются! А когда аниме-недели — готовься к сюрпризам: тематическое меню, косплей и пицца в форме покебола!
+    </div>
+  </div>
+
+  <div class="dialogue-block right">
+    <div class="character">
+      <img src="/static/anime/hika.png" alt="Хика">
+    </div>
+    <div class="speech">
+      А ещё… ты знал, что наш повар умеет делать слайс в форме сердечка? Но тсс… это секрет только для избранных 💖
+    </div>
+  </div>
+
+  <div class="dialogue-block right left">
+    <div class="character">
+      <img src="/static/anime/aya.png" alt="Ая">
+    </div>
+    <div class="speech">
+      Спасибо, что заглянул! Птице-Пицца — это не просто еда. Это место, где вкус и магия встречаются!
+    </div>
+    <div class="character">
+      <img src="/static/anime/hika.png" alt="Хика">
+    </div>
+  </div>
+
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const blocks = document.querySelectorAll('.dialogue-block');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, {
+      threshold: 0.1
+    });
+
+    blocks.forEach(block => observer.observe(block));
+  });
+</script>
+{% endblock %}

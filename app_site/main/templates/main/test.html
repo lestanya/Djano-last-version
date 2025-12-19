@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <title>title</title>
+</head>
+<body>
+    <div class="input-group">
+        <button class="decrement">-</button>
+        <input type="text" class="number" value="1">
+        <button class="increment">+</button>
+        <button class="delete">Сброс</button>
+    </div>
+    <p>Текущее количество: <span id="current-quantity">1</span></p>
+    <script>
+        const buttonIncrement = document.querySelector('.increment') //выбираем по названию класса
+        const buttonDecrement = document.querySelector('.decrement')
+        const FormNumber = document.querySelector('.number') // выбираем по названию класса
+        const CurrentQuantity = document.getElementById('current-quantity')
+        const DeleteValue = document.querySelector('.delete')
+
+        console.log(parseInt(CurrentQuantity.textContent) + 1)
+
+     
+
+        buttonIncrement.addEventListener('click', function() { // обработчик клика и функция
+            let currentNumber = parseInt(FormNumber.value); // значение цифры на форме
+            // присваивание для новой переменной
+            FormNumber.value = currentNumber + 1;
+            CurrentQuantity.textContent = FormNumber.value;
+            
+ // прибавляем к цифре на форме + 1
+        });
+        buttonDecrement.addEventListener('click', function() {
+            let currentNumber = parseInt(FormNumber.value);
+
+            if (currentNumber > 0) {
+                FormNumber.value = currentNumber - 1;
+                CurrentQuantity.textContent = FormNumber.value;
+                
+            }
+            
+        });
+
+        
+
+        DeleteValue.addEventListener('click', function() {
+            FormNumber.value = 0;
+            CurrentQuantity.textContent = 0;
+        });
+
+    </script>
+</body>
+</html>

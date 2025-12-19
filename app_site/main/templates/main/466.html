@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <title>title</title>
+</head>
+<body>
+    <p>Список задач</p>
+    <input type="text" id="new-task" placeholder="Новая задача">
+    <button id="add-task">Добавить задачу</button>
+    <div id="task-conteiner">
+        
+    </div>
+    <script>
+            const addTaskButton = document.getElementById('add-task');
+            const taskConteiner = document.getElementById('task-conteiner');
+            const placeHolder = document.getElementById('new-task');
+       
+
+            function element_get()
+            {
+                console.log(typeof addTaskButton);      // элементы получены
+                console.log(typeof taskConteiner);
+                console.log(typeof placeHolder);
+        
+            }
+
+            element_get(); 
+
+            let taskList = [];
+            addTaskButton.addEventListener('click', function() {
+                    let tempConteiner = taskList;
+                    let tempValue = placeHolder.value;
+                    tempConteiner.push(tempValue);
+                    console.log(taskList)
+                    
+                    let taskElement = document.createElement('div');
+                    taskElement.textContent = tempValue;
+                    taskConteiner.appendChild(taskElement);
+                    deleteTask();
+
+            });
+
+            console.log(taskList);
+
+            function deleteTask()
+            {
+                
+                let deleteButton = document.createElement('button');
+                deleteButton.textContent = 'X';
+                taskConteiner.appendChild(deleteButton);
+
+                deleteButton.addEventListener('click', function() {
+                    taskList = [];
+                    taskConteiner.textContent = '';
+
+
+
+            });
+
+            }
+            deleteTask();
+        </script>
+</body>
+</html>

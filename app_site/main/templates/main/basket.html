@@ -1,0 +1,157 @@
+{% extends "main/base.html" %}
+
+{% block content %}
+<style>
+  :root {
+    --sunny-yellow: #FFEE32;
+    --warm-yellow: #FFD100;
+    --dark-yellow: #FFC300;
+    --bg-yellow: #FFF8E8;
+    --text-dark: #333333;
+  }
+
+  .cart-title {
+    text-align: center;
+    font-size: 3rem;
+    margin-top: 50px;
+    margin-bottom: 60px;
+    color: var(--text-dark);
+    text-shadow: 2px 2px var(--dark-yellow);
+  }
+
+  .cart-container {
+    max-width: 1200px;
+    margin: 0 auto 80px;
+    padding: 0 20px;
+  }
+
+  .cart-card {
+    display: flex;
+    background: var(--sunny-yellow);
+    border-radius: 20px;
+    margin-bottom: 30px;
+    overflow: hidden;
+    box-shadow: 8px 8px 0 var(--dark-yellow);
+    transition: transform 0.3s;
+  }
+
+  .cart-card:hover {
+    transform: scale(1.01);
+  }
+
+  .cart-img {
+    width: 250px;
+    object-fit: cover;
+  }
+
+  .cart-details {
+    flex: 1;
+    padding: 20px;
+    position: relative;
+  }
+
+  .cart-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-top: 10px;
+  }
+
+  .empty-cart {
+    text-align: center;
+    font-size: 1.2rem;
+    color: var(--text-dark);
+    margin-top: 50px;
+  }
+
+  .summary-card {
+    background: var(--bg-yellow);
+    border-radius: 20px;
+    padding: 30px;
+    text-align: center;
+    box-shadow: 8px 8px 0 var(--warm-yellow);
+  }
+</style>
+
+<h1 class="cart-title">Корзина приключений</h1>
+
+<div class="cart-container">
+  {% for item, price in items_and_prices %}
+  <div class="cart-card">
+    <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}" class="cart-img">
+    <div class="cart-details">
+      <h5>{{ item.product.name }}</h5>
+      <p>{{ item.quantity }} x {{ item.product.price }} руб.</p>
+      <p><strong>Всего:</strong> {{ price }} руб.</p>
+      <div class="cart-actions">
+        <form action="{% url 'add_to_cart' item.product.id %}" method="post">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-success increment">+</button>
+        </form>
+        <span class="btn btn-light">{{ item.quantity }}</span>
+        <form action="{% url 'reduce_quantity' item.product.id %}" method="post">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-warning decrement">-</button>
+        </form>
+        <form action="{% url 'remove_from_cart' item.id %}" method="post">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-danger">Удалить</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <div class="empty-cart">Ваша корзина пуста.<br>Загляните в меню, там много вкусного 🍕</div>
+  <div style="text-align:center; margin-top: 30px;">
+    <img src="/static/для корзины.png" alt=":(" style="max-width: 300px;">
+  </div>
+  {% endfor %}
+
+  {% if items_and_prices %}
+  <div class="summary-card mt-4">
+    <h5>🧾 Количество товаров: {{ count }}</h5>
+    <p>💰 Общая сумма: <strong>{{ total_price }} руб.</strong></p>
+    <button class="btn btn-primary mt-3" data-bs-toggle="modal" data-bs-target="#exampleModal">Оформить заказ</button>
+  </div>
+  {% endif %}
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="exampleModalLabel">Оформление заказа</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form class="row g-3">
+          <div class="col-md-6">
+            <label for="inputEmail4" class="form-label">Email</label>
+            <input type="email" class="form-control" id="inputEmail4">
+          </div>
+          <div class="col-md-6">
+            <label for="inputPassword4" class="form-label">Пароль</label>
+            <input type="password" class="form-control" id="inputPassword4">
+          </div>
+          <div class="col-12">
+            <label for="inputAddress" class="form-label">Адрес</label>
+            <input type="text" class="form-control" id="inputAddress" placeholder="1234 Main St">
+          </div>
+          <div class="mb-3">
+            <label for="creditCardNumber" class="form-label">Номер кредитной карты</label>
+            <input type="text" class="form-control" id="creditCardNumber" pattern="\d{4}[\s]\d{4}[\s]\d{4}[\s]\d{4}" required>
+            <div class="invalid-feedback">
+              Пожалуйста, введите номер кредитной карты в формате: 1234 5678 9012 3456
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Закрыть</button>
+        <a class="btn btn-primary" href="index.html" role="button" onclick="alert('Пицца уже летит!')">Заказать</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

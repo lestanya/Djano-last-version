@@ -1,0 +1,238 @@
+{% extends "main/base.html" %}
+
+{% block content %}
+
+ <nav id="navbar-example2" class="navbar sticky-top bg-body-tertiary px-3 mb-3">
+    <a class="navbar-brand" href="#">Меню</a>
+    <ul class="nav nav-pills">
+      <li class="nav-item">
+        <a class="nav-link" href="#scrollspyHeading1">Пиццы</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#scrollspyHeading3">Напитки</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#scrollspyHeading4">Десерты</a>
+        <li class="nav-item">
+          <a class="nav-link" href="#scrollspyHeading5">Закуски</a>
+        </li>
+      </li>
+    </ul>
+  </nav>
+<div style="display: flex; justify-content: center; align-items: center; padding-top: 50px; padding-bottom: 100px; margin:20px">
+  <div data-bs-spy="scroll" data-bs-target="#navbar-example2" data-bs-root-margin="0px 0px -40%" data-bs-smooth-scroll="true" class="scrollspy-example bg-body-tertiary p-3 rounded-2" tabindex="0" style="width: 85%; height: 100%;">
+
+      {% for category, name in categories.items %}
+      {% if category == 'pizza' %}
+      <div class="container" style="max-width: 1200px;">
+      <h4 id="scrollspyHeading1">{{ name }}</h4>
+    <div class="container-sm">
+    <div class="row row-cols-1 row-cols-md-3 g-5">
+
+        {% for pizza in pizzas %}
+            <div class="col">
+                <div class="card h-20 w-60 shadow-lg">
+                <img src="{{ pizza.image.url }}" class="card-img-top" alt="{{ pizza.name }}">
+                <div class="card-body">
+                    <h5 class="card-title">{{ pizza.name }}</h5>
+                    <p class="card-text">{{ pizza.description }}</p>
+                </div>
+                <div class="card-footer">
+                    <p>{{ pizza.price }} руб.</p>
+                    <!-- Button trigger modal -->
+<button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal{{ pizza.id }}">
+  Выбрать
+</button>
+
+<!-- Modal -->
+<div class="modal fade" id="exampleModal{{ pizza.id }}" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="exampleModalLabel">Заказ</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <p>Положить в корзину {{ pizza.name }}?</p>
+          <p>{{ pizza.price }} руб.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Закрыть</button>
+
+<form action="{% url 'add_to_cart' pizza.id %}" method="post">
+    {% csrf_token %}
+    <input type="submit" value="Добавить в корзину" class='add-to-cart'>
+</form>
+
+      </div>
+    </div>
+  </div>
+</div>
+                </div>
+                </div>
+            </div>
+
+        {% endfor %}
+        {% endif %}
+        {% endfor %}
+
+
+
+
+      </div></div>
+
+      {% for category, name in categories.items %}
+      {% if category == 'drink' %}
+            <h4 id="scrollspyHeading3">{{ name }}</h4>
+            <div class="container">
+              <div class="row row-cols-1 row-cols-md-3 g-5">
+                  {% for drink in drinks %}
+                  <div class="col">
+                    <div class="card h-20 w-60 shadow-lg">
+                      <img src="{{ drink.image.url }}" class="card-img-top" alt="{{ drink.name }}">
+                      <div class="card-body">
+                        <h5 class="card-title">{{ drink.name }}</h5>
+                        <p class="card-text">{{ drink.description }}</p>
+                      </div>
+                      <div class="card-footer">
+                          <p>{{ drink.price }} руб.</p>
+                          <!-- Button trigger modal -->
+<button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal{{ drink.id }}">
+  Выбрать
+</button>
+
+<!-- Modal -->
+<div class="modal fade" id="exampleModal{{ drink.id }}" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="exampleModalLabel">Заказ</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <p>Положить в корзину {{ drink.name }}?</p>
+          <p>{{ drink.price }} руб.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Закрыть</button>
+
+<form action="{% url 'add_to_cart' drink.id %}" method="post">
+    {% csrf_token %}
+    <input type="submit" value="Добавить в корзину">
+</form>
+      </div></div></div></div>
+                      </div>
+                    </div>
+                  </div>
+               {% endfor %}
+        {% endif %}
+        {% endfor %}
+              </div>
+            </div>
+
+                {% for category, name in categories.items %}
+      {% if category == 'dessert' %}
+            <h4 id="scrollspyHeading4">{{ name }}</h4>
+            <div class="container">
+              <div class="row row-cols-1 row-cols-md-3 g-5">
+                  {% for dessert in desserts %}
+                  <div class="col">
+                    <div class="card h-20 w-60 shadow-lg">
+                      <img src="{{ dessert.image.url }}" class="card-img-top" alt="{{ desert.name }}">
+                      <div class="card-body">
+                        <h5 class="card-title">{{ dessert.name }}</h5>
+                        <p class="card-text">{{ dessert.description }}</p>
+                      </div>
+                      <div class="card-footer">
+                          <p>{{ dessert.price }} руб.</p>
+                          <!-- Button trigger modal -->
+<button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal{{ dessert.id }}">
+  Выбрать
+</button>
+
+<!-- Modal -->
+<div class="modal fade" id="exampleModal{{ dessert.id }}" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="exampleModalLabel">Заказ</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <p>Положить в корзину {{ dessert.name }}?</p>
+          <p>{{ dessert.price }} руб.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Закрыть</button>
+
+<form action="{% url 'add_to_cart' dessert.id %}" method="post">
+    {% csrf_token %}
+    <input type="submit" value="Добавить в корзину">
+</form>
+      </div></div></div></div>
+                      </div>
+                    </div>
+                  </div>
+               {% endfor %}
+        {% endif %}
+        {% endfor %}
+
+                  </div>
+                </div>
+
+{% for category, name in categories.items %}
+      {% if category == 'snack' %}
+            <h4 id="scrollspyHeading5">{{ name }}</h4>
+            <div class="container">
+              <div class="row row-cols-1 row-cols-md-3 g-5">
+                  {% for snack in snacks %}
+                  <div class="col">
+                    <div class="card h-20 w-60 shadow-lg">
+                      <img src="{{ snack.image.url }}" class="card-img-top" alt="{{ snack.name }}">
+                      <div class="card-body">
+                        <h5 class="card-title">{{ snack.name }}</h5>
+                        <p class="card-text">{{ snack.description }}</p>
+                      </div>
+                      <div class="card-footer">
+                          <p>{{ snack.price }} руб.</p>
+                          <!-- Button trigger modal -->
+<button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal{{ snack.id }}">
+  Выбрать
+</button>
+
+<!-- Modal -->
+<div class="modal fade" id="exampleModal{{ snack.id }}" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="exampleModalLabel">Заказ</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <p>Положить в корзину {{ snack.name }}?</p>
+          <p>{{ snack.price }} руб.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Закрыть</button>
+
+<form action="{% url 'add_to_cart' snack.id %}" method="post">
+    {% csrf_token %}
+    <input type="submit" value="Добавить в корзину">
+</form>
+      </div></div></div></div>
+                      </div>
+                    </div>
+                  </div>
+               {% endfor %}
+        {% endif %}
+        {% endfor %}
+
+                    </div>
+                    </div>
+  </div>
+
+  </div></div>
+
+
+
+{% endblock %}
